@@ -17,9 +17,9 @@ export const config = {
 
   /**
    * PostgreSQL connection URI.
+   * Defaults to DATABASE_URL environment variable.
    */
-  databaseUrl:
-    "postgres://avnadmin:AVNS_hmyWgiOzQ8Ify1gBVbn@pg-30327ae6-binabose252-df8c.i.aivencloud.com:13597/defaultdb?sslmode=no-verify",
+  databaseUrl: process.env.DATABASE_URL || "postgres://localhost:5432/tunnel_manager",
 
   /**
    * How long (ms) to wait for devtunnel to print its URL before timing out.
