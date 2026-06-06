@@ -1,0 +1,26 @@
+# 1. Install deps (only pg — no other deps)
+npm install
+
+# 1.1 Install devtunnel
+winget install Microsoft.devtunnel
+
+# Reload PATH in current PowerShell session (no restart needed)
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+
+# Verify
+devtunnel -h
+
+# 2. One-time devtunnel setup (skip if already done)
+devtunnel user login
+devtunnel create my-tunnel --allow-anonymous
+devtunnel port create my-tunnel -p 5000 --protocol https
+devtunnel port create my-tunnel -p 5001 --protocol https
+devtunnel port create my-tunnel -p 5002 --protocol https
+
+# 2. Run
+node src/index.js
+
+# 3. Delete After Use
+devtunnel port delete my-tunnel -p 5000
+devtunnel port delete my-tunnel -p 5001
+devtunnel port delete my-tunnel -p 5002

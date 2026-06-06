@@ -1,0 +1,8 @@
+1. install llama.cpp
+winget install llama.cpp
+
+2. Reload
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+
+3. Use a model as per your's machine requirements
+llama-server -hf LiquidAI/LFM2.5-350M-GGUF:Q6_K --host 0.0.0.0 --port 5000 --threads 5 -ngl 99 --cache-ram 0 --flash-attn on -c 32768
